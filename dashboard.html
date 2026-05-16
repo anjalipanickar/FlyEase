@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FlyEase Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="hero">
+
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="logo">FlyEase</div>
+        <a href="{{ url_for('logout') }}" class="btn btn-light rounded-pill px-4">
+            Logout
+        </a>
+    </div>
+
+    
+    <div class="mb-4">
+        <button class="btn btn-outline-light rounded-pill px-4 active-tab">
+            ✈ Flights
+        </button>
+    </div>
+
+    <h1 class="main-heading mb-4">
+        Fly Smart. Travel Easy
+    </h1>
+
+    
+    <div class="mb-4">
+        <select class="form-select w-auto" id="tripType" onchange="handleTripType()">
+            <option value="oneway">One way</option>
+            <option value="return">Return</option>
+        </select>
+    </div>
+
+    
+    <form action="{{ url_for('search_flights') }}" method="POST">
+
+    
+    <input type="hidden" name="adults" id="adultInput" value="1">
+    <input type="hidden" name="children" id="childInput" value="0">
+    <input type="hidden" name="cabin_class" id="cabinInput" value="Economy">
+
+    <div class="search-container container-fluid">
+        <div class="row g-3 align-items-end">
+
+            
+            <div class="col-md">
+                <label class="form-label">From</label>
+                <select id="fromSelect" name="from_city" class="form-select" required>
+                    <option value="">Select City</option>
+                    <option value="Pune">Pune (PNQ)</option>
+                    <option value="Delhi">Delhi (DEL)</option>
+                    <option value="Mumbai">Mumbai (BOM)</option>
+                    <option value="Dubai">Dubai (DXB)</option>
+                    <option value="Singapore">Singapore (SIN)</option>
+                </select>
+            </div>
+
+            
+            <div class="col-md-auto text-center">
+                <button type="button" class="swap-btn" onclick="swapLocations()">⇄</button>
+            </div>
+
+            
+            <div class="col-md">
+                <label class="form-label">To</label>
+                <select id="toSelect" name="to_city" class="form-select" required>
+                    <option value="">Select City</option>
+                    <option value="Delhi">Delhi (DEL)</option>
+                    <option value="Mumbai">Mumbai (BOM)</option>
+                    <option value="Dubai">Dubai (DXB)</option>
+                    <option value="Singapore">Singapore (SIN)</option>
+                    <option value="Pune">Pune (PNQ)</option>
+                </select>
+            </div>
+
+            
+            <div class="col-md">
+                <label class="form-label">Depart</label>
+                <input type="date" name="depart_date" class="form-control" id="departDate" required>
+            </div>
+
+            
+            <div class="col-md" id="returnDiv">
+                <label class="form-label">Return</label>
+                <input type="date" name="return_date" id="returnDate" class="form-control">
+            </div>
+
+            
+            <div class="col-md position-relative">
+                <label>Travellers & Class</label>
+
+                <div class="form-control d-flex justify-content-between align-items-center"
+                     onclick="toggleTraveller()" style="cursor:pointer;">
+                    <span id="travellerText">1 Adult, Economy</span>
+                    ▼
+                </div>
+
+                <div id="travellerDropdown"
+                     class="bg-white p-3 rounded shadow position-absolute w-100"
+                     style="display:none; z-index:1000;">
+
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span style="font-weight:600; color:#000;">Adults</span>
+                        <div>
+                            <button type="button" onclick="changeCount('adult', -1)">-</button>
+                            <span id="adultCount">1</span>
+                            <button type="button" onclick="changeCount('adult', 1)">+</button>
+                        </div>
+                    </div>
+
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span style="font-weight:600; color:#000;">Children</span>
+                        <div>
+                            <button type="button" onclick="changeCount('child', -1)">-</button>
+                            <span id="childCount">0</span>
+                            <button type="button" onclick="changeCount('child', 1)">+</button>
+                        </div>
+                    </div>
+
+                    
+                    <select id="cabinClass" class="form-select mt-2">
+                        <option value="Economy">Economy</option>
+                        <option value="Business">Business</option>
+                        <option value="First">First Class</option>
+                    </select>
+
+                </div>
+            </div>
+
+            <div class="col-md-auto">
+                <button class="btn btn-dark rounded-pill px-4 py-2">
+                    Search
+                </button>
+            </div>
+            
+
+        </div>
+    </div>
+    </form>
+
+</div>
+
+<script>
+function swapLocations() {
+    let from = document.getElementById("fromSelect");
+    let to = document.getElementById("toSelect");
+
+    let temp = from.selectedIndex;
+    from.selectedIndex = to.selectedIndex;
+    to.selectedIndex = temp;
+}
+
+let adults = 1;
+let children = 0;
+
+function toggleTraveller() {
+    let box = document.getElementById("travellerDropdown");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+
+function changeCount(type, value) {
+    if(type === 'adult'){
+        adults = Math.max(1, adults + value);
+        document.getElementById("adultCount").innerText = adults;
+        document.getElementById("adultInput").value = adults;
+    }
+
+    if(type === 'child'){
+        children = Math.max(0, children + value);
+        document.getElementById("childCount").innerText = children;
+        document.getElementById("childInput").value = children;
+    }
+
+    updateText();
+}
+
+window.onload=function()
+{
+    handleTripType();
+
+    let today=new
+Date().toISOString().split("T")[0];
+
+document.getElementById("departDate").
+setAttribute("min",today);
+}
+function updateText(){
+    let cabin = document.getElementById("cabinClass").value;
+
+    document.getElementById("travellerText").innerText =
+        adults + " Adult, " + children + " Child, " + cabin;
+
+    document.getElementById("cabinInput").value = cabin;
+}
+
+document.getElementById("cabinClass").addEventListener("change", updateText);
+
+function handleTripType(){
+    let type = document.getElementById("tripType").value;
+    let returnDiv = document.getElementById("returnDiv");
+    let returnDate = document.getElementById("returnDate");
+
+    if(type === "oneway"){
+        returnDiv.style.display = "none";   // ❌ hide return
+        returnDate.value = "";  
+        
+        returnDate.removeAttribute("required"); 
+
+    } else {
+        returnDiv.style.display = "block";  // ✅ show return
+        returnDate.setAttribute("required","true");
+    }
+}
+
+window.onload = function(){
+    handleTripType();
+};
+</script>
+
+</body>
+</html>

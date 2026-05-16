@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Booking Successful</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+<div class="card shadow p-5 text-center">
+
+<h2 class="text-success mb-4">Booking Confirmed 🎉</h2>
+
+<h5>Passenger Name: {{ booking.name }}</h5>
+
+<h5>Email: {{ booking.email }}</h5>
+
+<h5>Seat Number: {{ seat }}</h5>
+
+<h5>Payment Method: {{ payment_method }}</h5>
+
+<br>
+
+<a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+Back to Dashboard
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

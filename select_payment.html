@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<style>
+body {
+    font-family: Arial;
+    background:#f5f7fa;
+    text-align:center;
+    padding-top:50px;
+}
+
+.card {
+    max-width:500px;
+    margin:0 auto;
+    padding:30px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+h2 { margin-bottom:20px; }
+
+select, input {
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+input[type="submit"] {
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:#2AA7B3;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.sub-options { display:none; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Payment</h2>
+
+<div class="info">
+    <p><strong>Passenger:</strong> {{ booking.name }}</p>
+    <p><strong>Email:</strong> {{ booking.email }}</p>
+    <p><strong>Seat:</strong> {{ seat }}</p>
+</div>
+
+<form method="POST" action="{{ url_for('process_payment') }}" id="paymentForm">
+
+    <label><strong>Select Payment Method</strong></label>
+    <select name="payment_method" id="payment_method" required onchange="showOptions()">
+        <option value="">-- Select Method --</option>
+        <option value="card">Debit/Credit Card</option>
+        <option value="upi">UPI</option>
+        <option value="netbanking">Net Banking</option>
+    </select>
+
+    
+    <div id="card-options" class="sub-options">
+
+        <select name="card_type">
+            <option value="">-- Select Card Type --</option>
+            <option value="visa">Visa</option>
+            <option value="mastercard">MasterCard</option>
+            <option value="rupay">RuPay</option>
+        </select>
+
+        <input type="text" id="cardNumber" name="card_number"
+               placeholder="Card Number (12 digits)" maxlength="12">
+
+        <input type="text" id="cardName" name="card_name"
+               placeholder="Card Holder Name">
+
+        
+        <input type="text" id="expiry" name="expiry"
+               placeholder="MM/YY" maxlength="5">
+
+        <input type="password" id="cvv" name="cvv"
+               placeholder="CVV" maxlength="3">
+    </div>
+
+    
+    <div id="upi-options" class="sub-options">
+        <select name="upi_app">
+            <option value="">-- Select UPI App --</option>
+            <option value="gpay">Google Pay</option>
+            <option value="phonepe">PhonePe</option>
+            <option value="paytm">PayTM</option>
+        </select>
+
+        <input type="text" id="upiId" name="upi_id"
+               placeholder="example@upi">
+    </div>
+
+    
+    <div id="netbanking-options" class="sub-options">
+        <select name="bank" id="bank">
+            <option value="">-- Select Bank --</option>
+            <option value="hdfc">HDFC</option>
+            <option value="icici">ICICI</option>
+            <option value="sbi">SBI</option>
+        </select>
+    </div>
+
+    <input type="submit" value="Pay Now">
+</form>
+</div>
+
+<script>
+
+
+function showOptions(){
+    let method = document.getElementById("payment_method").value;
+
+    document.getElementById("card-options").style.display = (method=="card")?"block":"none";
+    document.getElementById("upi-options").style.display = (method=="upi")?"block":"none";
+    document.getElementById("netbanking-options").style.display = (method=="netbanking")?"block":"none";
+}
+
+
+document.getElementById("cardNumber").addEventListener("input", function(){
+    this.value = this.value.replace(/\D/g, '');
+});
+
+document.getElementById("cvv").addEventListener("input", function(){
+    this.value = this.value.replace(/\D/g, '');
+});
+
+
+document.getElementById("expiry").addEventListener("input", function(){
+
+    let value = this.value.replace(/\D/g, '');
+
+    if(value.length >= 3){
+        this.value = value.substring(0,2) + "/" + value.substring(2,4);
+    } else {
+        this.value = value;
+    }
+});
+
+
+document.getElementById("paymentForm").addEventListener("submit", function(e){
+
+    let method = document.getElementById("payment_method").value;
+
+    if(method === "card"){
+        let card = document.getElementById("cardNumber").value;
+        let name = document.getElementById("cardName").value;
+        let cvv = document.getElementById("cvv").value;
+        let expiry = document.getElementById("expiry").value;
+
+        if(!/^\d{12}$/.test(card)){
+            alert("Card number must be exactly 12 digits");
+            e.preventDefault();
+            return;
+        }
+
+        if(name.trim().length < 3){
+            alert("Enter valid card holder name");
+            e.preventDefault();
+            return;
+        }
+
+        if(!/^\d{3}$/.test(cvv)){
+            alert("CVV must be 3 digits");
+            e.preventDefault();
+            return;
+        }
+
+        if(!/^\d{2}\/\d{2}$/.test(expiry)){
+            alert("Enter expiry in MM/YY format");
+            e.preventDefault();
+            return;
+        }
+
+        let parts = expiry.split("/");
+        let month = parseInt(parts[0]);
+        let year = parseInt("20" + parts[1]);
+
+        let now = new Date();
+        let currentYear = now.getFullYear();
+        let currentMonth = now.getMonth() + 1;
+
+        if(month < 1 || month > 12){
+            alert("Invalid month");
+            e.preventDefault();
+            return;
+        }
+
+        if(year < currentYear || (year === currentYear && month < currentMonth)){
+            alert("Card expired");
+            e.preventDefault();
+            return;
+        }
+    }
+
+    if(method === "upi"){
+        let upi = document.getElementById("upiId").value;
+
+        if(!/^[\w.-]+@[\w.-]+$/.test(upi)){
+            alert("Enter valid UPI ID");
+            e.preventDefault();
+            return;
+        }
+    }
+
+    if(method === "netbanking"){
+        let bank = document.getElementById("bank").value;
+
+        if(!bank){
+            alert("Please select a bank");
+            e.preventDefault();
+            return;
+        }
+    }
+
+});
+</script>
+
+</body>
+</html>

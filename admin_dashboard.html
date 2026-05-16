@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<style>
+table{
+width:100%;
+border-collapse:collapse;
+}
+th,td{
+border:1px solid #ccc;
+padding:10px;
+text-align:center;
+}
+th{
+background:#0d6efd;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h2>All Flight Bookings</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Passenger Name</th>
+<th>Email</th>
+<th>Travel Date</th>
+<th>Seat</th>
+</tr>
+
+<tbody>
+{% for b in bookings %}
+<tr>
+    <td>{{ b[0] }}</td>
+    <td>{{ b[3] }}</td>
+    <td>{{ b[4] }}</td>
+    <td>{{ b[5] }}</td>
+    <td>{{ b[6] }}</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</body>
+</html>

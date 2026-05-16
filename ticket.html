@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Boarding Pass</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #1a333e;
+            font-family: Arial;
+        }
+
+        /* ================= SCREEN VIEW ================= */
+
+        .ticket {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .ticket-header {
+            background: #2AA7B3;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .ticket-body {
+            padding: 20px;
+            color: black;
+        }
+
+        .row-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .qr {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-custom {
+            background: #2AA7B3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        
+
+        .print-view {
+            display: none;
+        }
+
+        @media print {
+
+            /* Hide everything */
+            body * {
+                visibility: hidden;
+            }
+
+            /* Show ONLY print version */
+            .print-view, .print-view * {
+                visibility: visible;
+            }
+
+            .print-view {
+                display: block;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                background: white;
+                color: black;
+                padding: 30px;
+                font-size: 18px;
+            }
+
+            @page {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= SCREEN VIEW ================= -->
+
+<div class="screen-view">
+
+    <!-- Logout -->
+    <div style="position:absolute; top:20px; right:20px;">
+        <button onclick="window.location.href='{{ url_for('logout') }}'" class="btn btn-danger">
+            Logout
+        </button>
+    </div>
+
+    <!-- Ticket -->
+    <div class="ticket">
+
+        <div class="ticket-header">
+            ✈ Boarding Pass
+        </div>
+
+        <div class="ticket-body">
+
+            <div class="row-text">
+                <span class="label">Passenger:</span>
+                <span>{{ booking['name'] }}</span>
+            </div>
+
+            <div class="row-text">
+                <span class="label">Email:</span>
+                <span>{{ booking['email'] }}</span>
+            </div>
+
+            <div class="row-text">
+                <span class="label">Flight:</span>
+                <span>{{ flight_number }} - {{ airline }}</span>
+            </div>
+
+            <div class="row-text">
+                <span class="label">Route:</span>
+                <span>{{ source }} → {{ destination }}</span>
+            </div>
+
+            <div class="row-text">
+                <span class="label">Departure:</span>
+                <span>{{ departure_time }}</span>
+            </div>
+
+            <div class="row-text">
+                <span class="label">Seats:</span>
+                <span>{{ seats | join(', ') }}</span>
+            </div>
+
+            <div class="row-text">
+                <span class="label">PNR:</span>
+                <span>{{ pnr }}</span>
+            </div>
+
+            <div class="row-text">
+                <span class="label">Payment:</span>
+                <span>{{ payment_method }}</span>
+            </div>
+
+            <div class="row-text">
+                <span class="label">Total:</span>
+                <span>₹{{ total }}</span>
+            </div>
+
+            <div class="qr">
+                <img src="{{ qr_path }}" width="150">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="text-center mt-3">
+        <button onclick="window.print()" class="btn-custom">
+            Download Ticket
+        </button>
+
+        <button onclick="window.location.href='{{ url_for('dashboard') }}'" class="btn-custom">
+            Back to Home
+        </button>
+    </div>
+
+</div>
+
+
+<!-- ================= PRINT VERSION ================= -->
+
+<div class="print-view">
+
+    <h2 style="text-align:center;">Boarding Pass</h2>
+
+    <p><b>Passenger:</b> {{ booking['name'] }}</p>
+    <p><b>Email:</b> {{ booking['email'] }}</p>
+    <p><b>Flight:</b> {{ flight_number }} - {{ airline }}</p>
+    <p><b>Route:</b> {{ source }} → {{ destination }}</p>
+    <p><b>Departure:</b> {{ departure_time }}</p>
+    <p><b>Seats:</b> {{ seats | join(', ') }}</p>
+    <p><b>PNR:</b> {{ pnr }}</p>
+
+    <div style="text-align:center; margin-top:20px;">
+        <img src="{{ qr_path }}" width="150">
+    </div>
+
+</div>
+
+</body>
+</html>

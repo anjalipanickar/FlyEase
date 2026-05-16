@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> Welcome To FlyEase - Welcome</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+</head>
+<body class="home-page">
+
+    
+    <div class="overlay"></div>
+
+    
+    <div class="plane">✈</div>
+
+    
+    <div class="welcome-container">
+        <h1 class="logo">✈ Welcome To FlyEase</h1>
+        <p class="tagline">Fly Smart. Travel Easy.</p>
+        <div class="buttons">
+            <a href="{{ url_for('register') }}" class="btn primary">Sign Up</a>
+            <a href="{{ url_for('login') }}" class="btn secondary">Sign In</a>
+        </div>
+    </div>
+
+</body>
+</html>

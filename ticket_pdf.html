@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f4f6f8;
+}
+
+.ticket{
+    width:800px;
+    margin:auto;
+    border:2px solid #0d6efd;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.header{
+    background:#0d6efd;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.flight-info{
+    display:flex;
+    justify-content:space-between;
+    padding:25px;
+}
+
+.city{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.passenger{
+    background:#f1f1f1;
+    padding:20px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.label{
+    font-weight:bold;
+}
+
+.qr{
+    text-align:center;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="ticket">
+
+<div class="header">
+<h2>FlyEase Airlines</h2>
+<h3>Boarding Pass / E-Ticket</h3>
+</div>
+
+<div class="flight-info">
+
+<div>
+<div class="city">{{ booking.from }}</div>
+Departure Date: 01.03.2026
+<span>{{ departure_date }}</span>
+</div>
+
+<div style="text-align:center">
+✈
+<br>
+Flight No: FE123
+</div>
+
+<div>
+<div class="city">{{ booking.to }}</div>
+Arrival Date: 03.03.2026
+<span>{{ arrival }}</span>
+</div>
+
+</div>
+
+<div class="passenger">
+
+<div class="row">
+<span class="label">Passenger Name:</span>
+<span>{{ booking.name }}</span>
+</div>
+
+<div class="row">
+<span class="label">Email:</span>
+<span>{{ booking.email }}</span>
+</div>
+
+<div class="row">
+<span class="label">Seat:</span>
+<span>{{ seat }}</span>
+</div>
+
+<div class="row">
+<span class="label">Travel Date:</span>
+<span>{{ travel_date }}</span>
+</div>
+
+<div class="row">
+<span class="label">PNR:</span>
+<span>{{ booking.pnr }}</span>
+</div>
+
+</div>
+
+<div class="qr">
+<img src="file:///C:/Users/Lenovo/OneDrive/Desktop/FlyEase/static/qr_ticket.png" width="150">
+</div>
+
+</div>
+
+</body>
+</html>

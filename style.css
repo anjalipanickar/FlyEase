@@ -1,0 +1,365 @@
+* {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body { 
+    font-family: 'Segoe UI', sans-serif; 
+    background-color: #121212;
+    color: #ffffff;
+}
+
+body.home-page, body.login-page, body.register-page {
+    height: 100vh; 
+    overflow: hidden; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    position: relative; 
+    background: linear-gradient(135deg, #044763, #044763, #044763);
+}
+
+.overlay { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    background: radial-gradient(circle at center, rgba(6, 6, 6, 0.05), transparent); 
+}
+
+.plane { 
+    position: absolute; 
+    font-size: 40px; 
+    top: 70%; 
+    left: -10%; 
+    animation: fly 10s linear infinite; 
+    z-index: 1; 
+    color: #ff9800;
+}
+
+@keyframes fly { 
+    0% { left: -10%; transform: translateY(0) rotate(10deg); } 
+    50% { transform: translateY(-20px) rotate(5deg); } 
+    100% { left: 110%; transform: translateY(0) rotate(10deg); } 
+}
+
+.welcome-container { 
+    text-align: center; 
+    z-index: 2; 
+    animation: fadeUp 1.5s ease forwards; 
+    opacity: 0; 
+}
+
+.logo { 
+    font-size: 48px;
+    font-weight: bold;
+    background: linear-gradient(to right, #ff9800, #ff5722); 
+    background-clip: text; 
+    -webkit-background-clip: text; 
+    color: transparent; 
+}
+
+.tagline { 
+    font-size: 20px; 
+    margin-bottom: 40px; 
+    opacity: 0.8; 
+    color: #060505;
+}
+
+.buttons { 
+    display: flex; 
+    justify-content: center; 
+    gap: 20px; 
+}
+
+.btn { 
+    padding: 12px 30px; 
+    border-radius: 30px; 
+    text-decoration: none; 
+    font-weight: bold; 
+    transition: 0.4s ease; 
+}
+
+
+.primary { 
+    background: #ff9800; 
+    color: white; 
+}
+
+.primary:hover { 
+    background: #ff5722; 
+    transform: scale(1.1); 
+}
+
+.secondary { 
+    border: 2px solid #ff9800; 
+    color: #ff9800; 
+}
+
+.secondary:hover { 
+    background: #ff9800; 
+    color: white; 
+    transform: scale(1.1); 
+}
+
+@keyframes fadeUp { 
+    from { transform: translateY(50px); opacity: 0; } 
+    to { transform: translateY(0); opacity: 1; } 
+}
+
+.form-container { 
+    background: rgba(5, 51, 56, 0.85); 
+    padding: 40px; 
+    border-radius: 20px; 
+    width: 380px; 
+    text-align: center; 
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 0 30px rgba(245, 242, 242, 0.6); 
+    animation: fadeUp 1.2s ease forwards; 
+    opacity: 0; 
+}
+
+form input { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 10px 0; 
+    border-radius: 25px; 
+    border: none; 
+    background: rgba(247, 242, 242, 0.922); 
+    color: rgb(14, 14, 14); 
+}
+
+form input::placeholder {
+    color: rgba(6, 6, 6, 0.7);
+}
+
+.primary-btn, .form-container button { 
+    width: 100%; 
+    padding: 12px; 
+    border-radius: 25px; 
+    border: none; 
+    background: #ff9800; 
+    color: white; 
+    font-weight: bold; 
+    cursor: pointer; 
+    margin-top: 15px; 
+}
+
+.primary-btn:hover, .form-container button:hover { 
+    background: #ff5722; 
+    transform: scale(1.05); 
+}
+
+.switch-text { 
+    margin-top: 15px; 
+    color: rgba(255,255,255,0.7);
+}
+
+.switch-text a { 
+    color: #ff9800; 
+    text-decoration: none; 
+}
+
+.switch-text a:hover { 
+    color: #ff5722; 
+}
+
+@media (max-width: 450px){
+    .form-container {
+        width: 90%;
+        padding: 25px;
+    }
+    .welcome-container {
+        padding: 0 10px;
+    }
+}
+
+body.results-page {
+    background-color: #1a333e;
+    color: white;
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.results-topbar {
+    background-color: white;
+    color: #0d0d0d;
+    padding: 20px 40px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.results-topbar h2 {
+    font-size: 28px;
+    margin: 0;
+}
+
+.results-topbar p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.back-btn {
+    background: #ff9800;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    background: #ff5722;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-buttons button {
+    background: #1f2a33;
+    color: white;
+    border: 1px solid #333;
+    padding: 8px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover {
+    background: #ff9800;
+    color: white;
+    border: none;
+}
+
+.flight-grid {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.flight-card {
+    background-color: #1f2a33;
+    min-width: 250px;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    flex-shrink: 0;
+    transition: 0.3s;
+}
+
+.flight-card:hover {
+    transform: translateY(-5px);
+}
+
+.flight-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.flight-card p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #ff9800;
+}
+
+.select-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 15px;
+    background-color: #0f6ed4;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.select-btn:hover {
+    background-color: #0a4a8f;
+}
+
+.flight-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+.flight-grid::-webkit-scrollbar-track {
+    background: #1a333e;
+    border-radius: 8px;
+}
+
+.flight-grid::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 8px;
+}
+
+.flight-grid::-webkit-scrollbar-thumb:hover {
+    background: #ff9800;
+}
+
+@media (max-width: 768px) {
+    .flight-grid {
+        gap: 15px;
+    }
+    .flight-card {
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .results-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+.seat{
+width:45px;
+height:45px;
+border:2px solid #ccc;
+border-radius:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:5px;
+cursor:pointer;
+background:white;
+}
+
+.booked {
+background: #555;
+color: #ccc;
+cursor: not-allowed;   
+}
+
+.aisle{
+width:60px;
+}
+
+.btn-aqua {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    transition: 0.3s ease;
+}
+
+.btn-aqua:hover {
+    background: linear-gradient(135deg, #009ec3, #0056c1);
+    color: white;
+}

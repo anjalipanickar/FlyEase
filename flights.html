@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Flights</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="container mt-4">
+
+    {% for flight in flights %}
+    <div class="flight-card d-flex align-items-center justify-content-between">
+
+        
+        <div class="flight-col">
+            <strong>{{ flight.flight_number }} - {{ flight.airline }}</strong>
+        </div>
+
+        
+        <div class="flight-col text-center">
+            {{ flight.source }} → {{ flight.destination }}
+        </div>
+
+        
+        <div class="flight-col text-center">
+            {{ flight.departure_time }}
+        </div>
+
+        
+        <div class="flight-col text-center">
+            ₹{{ flight.price }}
+        </div>
+
+        
+        <div class="flight-col text-end">
+            <form action="{{ url_for('select_seat', flight_id=flight.id) }}" method="POST">
+                <input type="hidden" name="price" value="{{ flight.price }}">
+                <button class="btn btn-primary rounded-pill px-4">
+                    Select
+                </button>
+            </form>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
